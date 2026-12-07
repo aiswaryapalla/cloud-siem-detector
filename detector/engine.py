@@ -11,12 +11,11 @@ any of the values found at the path satisfies it.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
-
-import yaml
 
 _MISSING = object()
 SEVERITY_ORDER = {"low": 1, "medium": 2, "high": 3, "critical": 4}
@@ -86,7 +85,12 @@ class Rule:
 
     @classmethod
     def from_file(cls, path: Path) -> "Rule":
-        data = yaml.safe_load(path.read_text())
+        if path.suffix == ".json":
+            data = json.loads(path.read_text())
+        else:
+            import yaml  # only needed for YAML rules; the Lambda bundle ships JSON
+
+            data = yaml.safe_load(path.read_text())
         missing = {"id", "title", "severity", "description", "mitre", "match"} - data.keys()
         if missing:
             raise ValueError(f"{path.name}: missing keys {sorted(missing)}")
@@ -105,7 +109,8 @@ class Rule:
 
 
 def load_rules(rules_dir: Path) -> list[Rule]:
-    rules = [Rule.from_file(p) for p in sorted(Path(rules_dir).glob("*.yml"))]
+    paths = sorted(Path(rules_dir).glob("*.yml")) + sorted(Path(rules_dir).glob("*.json"))
+    rules = [Rule.from_file(p) for p in paths]
     ids = [r.id for r in rules]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate rule ids")
