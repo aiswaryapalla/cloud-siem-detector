@@ -90,9 +90,10 @@ To exercise the detections with real attack techniques, use [Stratus Red Team](h
 
 - CloudTrail is multi-region with log file validation, encrypted with a customer managed KMS key that rotates yearly.
 - The log bucket blocks all public access, is versioned, enforces TLS and expires logs after a configurable period.
-- The Lambda role can only write its own log group and publish to its own topic.
+- The Lambda role can write only its own log group, publish only to its own topic, and use only the KMS key, dead-letter queue and X-Ray tracing it needs.
+- Rules are converted from YAML to JSON when Terraform packages the function, so the Lambda has no third-party dependencies.
 - Failed invocations go to an encrypted dead-letter queue, so no event is silently dropped.
-- Terraform is scanned with Checkov in CI. Ten checks are skipped on purpose, each with its reason written next to it in [`main.tf`](terraform/main.tf) (for example, cross-region replication is out of scope for a lab).
+- Terraform is scanned with Checkov in CI. Eleven checks are skipped on purpose, each with its reason written next to it in [`main.tf`](terraform/main.tf) (for example, cross-region replication is out of scope for a lab).
 
 ## Limits and next steps
 
