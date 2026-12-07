@@ -1,0 +1,36 @@
+{
+  "eventVersion": "1.09",
+  "eventTime": "2026-11-20T14:02:11Z",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "203.0.113.24",
+  "userAgent": "aws-cli/2.17.0",
+  "recipientAccountId": "111122223333",
+  "eventID": "00000000-0000-0000-0000-000000000007",
+  "eventType": "AwsApiCall",
+  "eventSource": "ec2.amazonaws.com",
+  "eventName": "AuthorizeSecurityGroupIngress",
+  "userIdentity": {
+    "type": "IAMUser",
+    "userName": "dev-alice",
+    "arn": "arn:aws:iam::111122223333:user/dev-alice"
+  },
+  "requestParameters": {
+    "groupId": "sg-0abc123",
+    "ipPermissions": {
+      "items": [
+        {
+          "ipProtocol": "tcp",
+          "fromPort": 22,
+          "toPort": 22,
+          "ipRanges": {
+            "items": [
+              {
+                "cidrIp": "0.0.0.0/0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

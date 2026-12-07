@@ -1,0 +1,22 @@
+{
+  "eventVersion": "1.09",
+  "eventTime": "2026-11-20T14:02:11Z",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "203.0.113.24",
+  "userAgent": "aws-cli/2.17.0",
+  "recipientAccountId": "111122223333",
+  "eventID": "00000000-0000-0000-0000-000000000001",
+  "eventType": "AwsConsoleSignIn",
+  "eventSource": "signin.amazonaws.com",
+  "eventName": "ConsoleLogin",
+  "userIdentity": {
+    "type": "Root",
+    "arn": "arn:aws:iam::111122223333:root"
+  },
+  "responseElements": {
+    "ConsoleLogin": "Success"
+  },
+  "additionalEventData": {
+    "MFAUsed": "Yes"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-11-20T14:02:11Z",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.24",
+      "userAgent": "aws-cli/2.17.0",
+      "recipientAccountId": "111122223333",
+      "eventID": "00000000-0000-0000-0000-000000000090",
+      "eventType": "AwsConsoleSignIn",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-alice",
+        "arn": "arn:aws:iam::111122223333:user/dev-alice"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "Yes"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-11-20T14:02:11Z",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.24",
+      "userAgent": "aws-cli/2.17.0",
+      "recipientAccountId": "111122223333",
+      "eventID": "00000000-0000-0000-0000-000000000091",
+      "eventType": "AwsApiCall",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-alice",
+        "arn": "arn:aws:iam::111122223333:user/dev-alice"
+      },
+      "requestParameters": {
+        "userName": "dev-alice"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-11-20T14:02:11Z",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.24",
+      "userAgent": "aws-cli/2.17.0",
+      "recipientAccountId": "111122223333",
+      "eventID": "00000000-0000-0000-0000-000000000092",
+      "eventType": "AwsApiCall",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-alice",
+        "arn": "arn:aws:iam::111122223333:user/dev-alice"
+      },
+      "requestParameters": {
+        "groupId": "sg-0abc123",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 443,
+              "toPort": 443,
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "10.0.0.0/16"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-11-20T14:02:11Z",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.24",
+      "userAgent": "aws-cli/2.17.0",
+      "recipientAccountId": "111122223333",
+      "eventID": "00000000-0000-0000-0000-000000000093",
+      "eventType": "AwsApiCall",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-alice",
+        "arn": "arn:aws:iam::111122223333:user/dev-alice"
+      },
+      "requestParameters": {
+        "roleName": "app",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-11-20T14:02:11Z",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.24",
+      "userAgent": "aws-cli/2.17.0",
+      "recipientAccountId": "111122223333",
+      "eventID": "00000000-0000-0000-0000-000000000094",
+      "eventType": "AwsApiCall",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StartLogging",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-alice",
+        "arn": "arn:aws:iam::111122223333:user/dev-alice"
+      },
+      "requestParameters": {
+        "name": "org-trail"
+      }
+    }
+  ]
+}
