@@ -47,8 +47,17 @@ data "aws_iam_policy_document" "kms" {
     }
   }
   statement {
+    sid       = "CloudTrailDescribeKey"
+    actions   = ["kms:DescribeKey"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+  }
+  statement {
     sid       = "CloudTrailEncrypt"
-    actions   = ["kms:GenerateDataKey*", "kms:DescribeKey"]
+    actions   = ["kms:GenerateDataKey*"]
     resources = ["*"]
     principals {
       type        = "Service"
@@ -61,12 +70,26 @@ data "aws_iam_policy_document" "kms" {
     }
   }
   statement {
-    sid       = "ServicesUseKey"
+    sid       = "SnsUseKey"
     actions   = ["kms:GenerateDataKey*", "kms:Decrypt"]
     resources = ["*"]
     principals {
       type        = "Service"
-      identifiers = ["sns.amazonaws.com", "events.amazonaws.com", "logs.${var.region}.amazonaws.com"]
+      identifiers = ["sns.amazonaws.com"]
+    }
+  }
+  statement {
+    sid       = "CloudWatchLogsUseKey"
+    actions   = ["kms:Encrypt*", "kms:Decrypt*", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:Describe*"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["logs.${var.region}.amazonaws.com"]
+    }
+    condition {
+      test     = "ArnLike"
+      variable = "kms:EncryptionContext:aws:logs:arn"
+      values   = ["arn:${local.partition}:logs:${var.region}:${local.account_id}:log-group:*"]
     }
   }
 }
@@ -208,9 +231,10 @@ data "archive_file" "detector" {
   }
   dynamic "source" {
     for_each = fileset("${path.module}/../rules", "*.yml")
+    # Rules are converted to JSON at package time: the Lambda runtime has no YAML parser.
     content {
-      content  = file("${path.module}/../rules/${source.value}")
-      filename = "rules/${source.value}"
+      content  = jsonencode(yamldecode(file("${path.module}/../rules/${source.value}")))
+      filename = "rules/${trimsuffix(source.value, ".yml")}.json"
     }
   }
 }
@@ -266,6 +290,7 @@ resource "aws_sqs_queue" "dlq" {
 resource "aws_lambda_function" "detector" {
   #checkov:skip=CKV_AWS_117:The function only calls SNS and needs no VPC resources; a VPC adds NAT cost and no isolation benefit here
   #checkov:skip=CKV_AWS_272:Code signing needs an AWS Signer profile; recommended for production pipelines
+  #checkov:skip=CKV_AWS_115:Reserved concurrency fails on new accounts with the default limit of 10; set it once limits are raised
   function_name                  = local.name
   role                           = aws_iam_role.detector.arn
   runtime                        = "python3.12"
@@ -274,7 +299,6 @@ resource "aws_lambda_function" "detector" {
   source_code_hash               = data.archive_file.detector.output_base64sha256
   timeout                        = 15
   memory_size                    = 256
-  reserved_concurrent_executions = 20
   kms_key_arn                    = aws_kms_key.logs.arn
 
   environment {
