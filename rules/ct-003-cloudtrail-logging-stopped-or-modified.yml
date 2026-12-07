@@ -1,0 +1,22 @@
+id: CT-003
+title: CloudTrail logging stopped or modified
+severity: critical
+mitre:
+  tactic: Defense Evasion
+  technique: 'T1562.008 Impair Defenses: Disable or Modify Cloud Logs'
+description: A trail was stopped, deleted or had its event selectors changed. Attackers do this to hide
+  what they do next.
+match:
+  all:
+  - field: eventSource
+    equals: cloudtrail.amazonaws.com
+  - field: eventName
+    in:
+    - StopLogging
+    - DeleteTrail
+    - UpdateTrail
+    - PutEventSelectors
+response:
+- Re-enable logging immediately (StartLogging)
+- Treat the actor's session as compromised until proven otherwise
+- Protect trails with an SCP that denies these actions

@@ -1,0 +1,18 @@
+id: CT-009
+title: KMS key disabled or scheduled for deletion
+severity: high
+mitre:
+  tactic: Impact
+  technique: T1485 Data Destruction
+description: A customer managed KMS key was disabled or scheduled for deletion. Data encrypted with it
+  becomes unreadable once the key is gone.
+match:
+  all:
+  - field: eventSource
+    equals: kms.amazonaws.com
+  - field: eventName
+    in:
+    - ScheduleKeyDeletion
+    - DisableKey
+response:
+- Cancel the deletion (CancelKeyDeletion) during the waiting period if unexpected

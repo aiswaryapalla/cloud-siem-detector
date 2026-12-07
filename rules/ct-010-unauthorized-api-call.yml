@@ -1,0 +1,18 @@
+id: CT-010
+title: Unauthorized API call
+severity: low
+mitre:
+  tactic: Discovery
+  technique: T1580 Cloud Infrastructure Discovery
+description: An API call was denied. One denial is usually noise; many from one principal suggest someone
+  probing permissions with stolen credentials.
+match:
+  all:
+  - field: errorCode
+    in:
+    - AccessDenied
+    - AccessDeniedException
+    - UnauthorizedOperation
+    - Client.UnauthorizedOperation
+response:
+- Aggregate by principal in CloudWatch Logs Insights; investigate bursts

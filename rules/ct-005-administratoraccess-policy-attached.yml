@@ -1,0 +1,21 @@
+id: CT-005
+title: AdministratorAccess policy attached
+severity: high
+mitre:
+  tactic: Persistence, Privilege Escalation
+  technique: 'T1098.003 Account Manipulation: Additional Cloud Roles'
+description: The AWS managed AdministratorAccess policy was attached to a user, role or group.
+match:
+  all:
+  - field: eventSource
+    equals: iam.amazonaws.com
+  - field: eventName
+    in:
+    - AttachUserPolicy
+    - AttachRolePolicy
+    - AttachGroupPolicy
+  - field: requestParameters.policyArn
+    contains: AdministratorAccess
+response:
+- Confirm a change ticket exists for the grant
+- Replace with a scoped policy where possible

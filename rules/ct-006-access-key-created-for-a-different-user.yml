@@ -1,0 +1,17 @@
+id: CT-006
+title: Access key created for a different user
+severity: high
+mitre:
+  tactic: Persistence
+  technique: 'T1098.001 Account Manipulation: Additional Cloud Credentials'
+description: A principal created an access key for another IAM user, a common way to keep access after
+  the first foothold is removed.
+match:
+  all:
+  - field: eventName
+    equals: CreateAccessKey
+  - field: requestParameters.userName
+    not_equals_field: userIdentity.userName
+response:
+- Deactivate the new key if the change is not approved
+- Review the creator's other IAM activity

@@ -1,0 +1,20 @@
+id: CT-002
+title: Console sign-in without MFA
+severity: high
+mitre:
+  tactic: Initial Access
+  technique: 'T1078.004 Valid Accounts: Cloud Accounts'
+description: An IAM user signed in to the console successfully without multi-factor authentication.
+match:
+  all:
+  - field: eventName
+    equals: ConsoleLogin
+  - field: userIdentity.type
+    equals: IAMUser
+  - field: additionalEventData.MFAUsed
+    equals: 'No'
+  - field: responseElements.ConsoleLogin
+    equals: Success
+response:
+- Enforce MFA with an IAM policy condition (aws:MultiFactorAuthPresent)
+- Review the user's activity for the session

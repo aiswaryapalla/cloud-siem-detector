@@ -1,0 +1,18 @@
+id: CT-001
+title: Root account console sign-in
+severity: critical
+mitre:
+  tactic: Initial Access, Privilege Escalation
+  technique: 'T1078.004 Valid Accounts: Cloud Accounts'
+description: The root user signed in to the console. Root should be locked away with MFA and used only
+  for the few tasks that require it.
+match:
+  all:
+  - field: eventName
+    equals: ConsoleLogin
+  - field: userIdentity.type
+    equals: Root
+response:
+- Confirm with the account owner that the sign-in was expected
+- Check the source IP and user agent against known admin locations
+- Rotate the root password and verify hardware MFA if unexpected

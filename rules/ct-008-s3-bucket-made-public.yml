@@ -1,0 +1,25 @@
+id: CT-008
+title: S3 bucket made public
+severity: high
+mitre:
+  tactic: Collection, Exfiltration
+  technique: T1530 Data from Cloud Storage
+description: An S3 bucket's public access block was removed, or an ACL granting AllUsers or AuthenticatedUsers
+  was applied.
+match:
+  all:
+  - field: eventSource
+    equals: s3.amazonaws.com
+  any:
+  - field: eventName
+    equals: DeleteBucketPublicAccessBlock
+  - field: requestParameters.AccessControlPolicy.AccessControlList.Grant[].Grantee.URI
+    regex: AllUsers|AuthenticatedUsers
+  - field: requestParameters.x-amz-acl
+    in:
+    - public-read
+    - public-read-write
+    - authenticated-read
+response:
+- Re-apply the public access block
+- Check S3 server access logs for reads since the change

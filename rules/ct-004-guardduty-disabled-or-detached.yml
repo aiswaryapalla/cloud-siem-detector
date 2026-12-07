@@ -1,0 +1,21 @@
+id: CT-004
+title: GuardDuty disabled or detached
+severity: critical
+mitre:
+  tactic: Defense Evasion
+  technique: 'T1562.001 Impair Defenses: Disable or Modify Tools'
+description: A GuardDuty detector was deleted, or the account left its GuardDuty administrator.
+match:
+  all:
+  - field: eventSource
+    equals: guardduty.amazonaws.com
+  - field: eventName
+    in:
+    - DeleteDetector
+    - DisassociateFromAdministratorAccount
+    - DisassociateFromMasterAccount
+    - StopMonitoringMembers
+    - DeleteMembers
+response:
+- Re-enable the detector
+- Review who holds guardduty:Delete* permissions

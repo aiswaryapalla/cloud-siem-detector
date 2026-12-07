@@ -1,0 +1,21 @@
+id: CT-007
+title: Security group opened to the internet
+severity: high
+mitre:
+  tactic: Defense Evasion
+  technique: 'T1562.007 Impair Defenses: Disable or Modify Cloud Firewall'
+description: An ingress rule allowing 0.0.0.0/0 or ::/0 was added to a security group.
+match:
+  all:
+  - field: eventName
+    in:
+    - AuthorizeSecurityGroupIngress
+    - ModifySecurityGroupRules
+  any:
+  - field: requestParameters.ipPermissions.items[].ipRanges.items[].cidrIp
+    equals: 0.0.0.0/0
+  - field: requestParameters.ipPermissions.items[].ipv6Ranges.items[].cidrIpv6
+    equals: ::/0
+response:
+- Check which ports were opened; SSH (22) and RDP (3389) are the urgent cases
+- Restrict to known CIDRs or use Session Manager instead
